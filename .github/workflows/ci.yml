@@ -11,7 +11,7 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
       - uses: olafurpg/setup-scala@v10
       - name: Coursier cache
         uses: coursier/cache-action@v5
@@ -36,7 +36,7 @@ jobs:
             java: 11
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
     - name: Setup
       uses: olafurpg/setup-scala@v10
       with:
@@ -53,7 +53,7 @@ jobs:
         chmod +x multiversion/target/native-image/multiversion
       shell: bash
     - name: Archive native image artifacts
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@v6
       with:
         name: dist-${{ runner.os }}
         path: multiversion/target/native-image/multiversion
@@ -61,7 +61,7 @@ jobs:
     name: Scalafmt and Scalafix
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
       - uses: olafurpg/setup-scala@v10
       - name: Coursier cache
         uses: coursier/cache-action@v5
